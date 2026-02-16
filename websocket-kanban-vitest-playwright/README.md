@@ -48,3 +48,14 @@ npm run test:e2e
 - task:move
 - task:delete
 - sync:tasks
+
+### Deploying to Vercel
+
+This repo is a frontend (Vite) + backend (Socket.IO) split. Vercel should host the frontend only.
+
+1. In Vercel, set the Project Root to `websocket-kanban-vitest-playwright/frontend`.
+2. Build command: `npm run build`
+3. Output directory: `dist`
+4. Add env var `VITE_SOCKET_URL` pointing to your deployed backend URL (for example, https://your-backend.example.com).
+
+Note: Vercel does not run long-lived WebSocket servers, so the backend must be deployed elsewhere.
